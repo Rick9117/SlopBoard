@@ -59,12 +59,13 @@ BUILD_ENV: dict[str, str] = {**os.environ, "PYTHONNOUSERSITE": "1"}
 
 # Packages that must end up in the runtime for SlopBoard to work; the build
 # fails loudly if any is missing (win32gui also checks the pywin32 fix worked).
-REQUIRED_IMPORTS: list[str] = ["streamlit", "pandas", "altair", "psutil", "win32gui"]
+REQUIRED_IMPORTS: list[str] = ["streamlit", "pandas", "altair", "psutil", "win32gui",
+                               "sklearn"]
 
 # App files to copy into the release. Everything else (data/, caches, the dev
 # .bat launchers) is left out - the app recreates what it needs on first run.
 INCLUDE: list[str] = [
-    "slopboard.py", "launcher.pyw", "requirements.txt", "README.md",
+    "slopboard.py", "slopcast.py", "launcher.pyw", "requirements.txt", "README.md",
     "assets",
     "core", "pages", "tracker", ".streamlit",
 ]
@@ -152,7 +153,7 @@ def slim_runtime() -> None:
     Safe to remove: pip/wheel (only used while building, not while running),
     pywin32's IDE (Pythonwin - we only use win32gui/win32process), compiled
     caches (regenerated on demand), and type stubs. The heavy data-science
-    libraries (pyarrow, pandas, numpy) are required and stay.
+    libraries (pyarrow, pandas, numpy, scipy, scikit-learn) are required and stay.
     """
     print("[5/9] Slimming the runtime")
     site = RUNTIME / "Lib" / "site-packages"

@@ -140,6 +140,20 @@ if want_on != is_on:
         st.warning("Could not change the auto-start setting. This feature is "
                    "Windows-only.")
 
+# --- Slopcast predictions ---
+st.subheader("Slopcast predictions")
+st.caption("The Slopcast page guesses your coming day or week from your history. "
+           "Turn it off if you'd rather not see predictions.")
+slopcast_on = bool(common.load_setting("slopcast_enabled", True))
+want_slopcast = st.toggle("Enable Slopcast predictions", value=slopcast_on)
+if want_slopcast != slopcast_on:
+    common.save_setting("slopcast_enabled", want_slopcast)
+    if want_slopcast:
+        st.success("Slopcast is on. Open the Slopcast page to see your forecast.")
+    else:
+        st.info("Slopcast is off. The Slopcast page won't predict until you turn "
+                "it back on here.")
+
 # --- Appearance (dark / light theme) ---
 st.subheader("Appearance")
 dark_now = current_theme() == "dark"

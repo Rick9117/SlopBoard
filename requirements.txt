@@ -4,3 +4,6 @@ altair
 psutil
 pywin32 ; platform_system == "Windows"
 setproctitle
+
+# For the Slopcast prediction page. The core dashboard runs fine without it.
+scikit-learn

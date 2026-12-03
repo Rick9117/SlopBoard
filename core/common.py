@@ -3,6 +3,7 @@ Shared helpers used by every page: file paths, the colour map, the cached
 data-loading function, and small formatting/aggregation/rendering utilities.
 """
 
+import json
 import subprocess
 import webbrowser
 from pathlib import Path
@@ -18,6 +19,7 @@ DATA_DIR: Path = ROOT / "data"
 APP_CSV: Path = DATA_DIR / "app_activity.csv"           # the tracker writes this
 COMBINED_CSV: Path = DATA_DIR / "slopboard.csv"         # the combined "database"
 LEARNED_CSV: Path = DATA_DIR / "learned_categories.csv"  # remembered app categories
+SETTINGS_PATH: Path = DATA_DIR / "settings.json"         # small saved preferences
 
 # Default place Slopper writes its files.
 DEFAULT_SLOPPER_FOLDER: Path = Path.home() / "Downloads" / "slopper"
@@ -31,6 +33,30 @@ SLOPPER_EXTENSION_URL: str = ("https://chromewebstore.google.com/detail/"
 def has_slopper_data(folder: str) -> bool:
     """Return True if the Slopper folder holds any real exported activity."""
     return bool(data_loader.load_slopper_folder(folder))
+
+
+# ---------------------------------------------------------------- preferences
+def load_setting(name: str, default: object) -> object:
+    """Read one saved preference from data/settings.json, or return `default`."""
+    try:
+        with SETTINGS_PATH.open("r", encoding="utf-8") as handle:
+            return json.load(handle).get(name, default)
+    except Exception:
+        return default                  # no file yet, or unreadable - use the default
+
+
+def save_setting(name: str, value: object) -> None:
+    """Save one preference into data/settings.json, leaving the others intact."""
+    settings: dict = {}
+    try:
+        with SETTINGS_PATH.open("r", encoding="utf-8") as handle:
+            settings = json.load(handle)
+    except Exception:
+        settings = {}                   # start fresh if there's nothing valid to keep
+    settings[name] = value
+    SETTINGS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with SETTINGS_PATH.open("w", encoding="utf-8") as handle:
+        json.dump(settings, handle, indent=2)
 
 
 def _find_browser() -> str | None:

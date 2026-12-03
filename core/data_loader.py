@@ -207,9 +207,9 @@ def to_frame(web_rows: list[Row], app_rows: list[Row],
     for day, key, display, seconds in app_rows:
         category = _categorise_app(key, display, learned, learned_path)
         # Strip the "[game]" tag so it isn't shown in the UI.
-        clean_display = display.replace("[game]", "").strip()
+        shown = display.replace("[game]", "").strip()
         records.append({"date": day, "source": "app", "key": key,
-                        "display": clean_display, "category": category,
+                        "display": shown, "category": category,
                         "seconds": seconds})
 
     if not records:

@@ -74,6 +74,7 @@ if "slopper_folder" not in st.session_state:
 pages = [
     st.Page("pages/Overview.py", title="Overview", icon="🏠", default=True),
     st.Page("pages/DateRange.py", title="Date range", icon="🗓"),
+    st.Page("pages/Slopcast.py", title="Slopcast", icon="🔮"),
     st.Page("pages/Settings.py", title="Settings", icon="⚙"),
 ]
 

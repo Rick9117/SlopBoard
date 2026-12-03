@@ -33,11 +33,23 @@ There are two ways in, depending on what you want:
   most-used app, top categories, and today's apps grouped by category.
 - **Date range** — daily bars for any week or month you have data for, with a
   total, a daily average, and a category breakdown.
+- **Slopcast** — an optional forecast of your coming day or week, split by
+  category. It's included in the installer and can be turned off in Settings.
 - **Settings** — choose the Slopper folder, start or stop the tracker, turn on
   auto-start, and switch between dark and light themes.
 
 On first launch it shows built-in **sample data**, so you can explore the whole
 dashboard before installing Slopper or starting the tracker.
+
+## Slopcast (predictions)
+
+Slopcast is an optional page that guesses how much time you'll spend **tomorrow
+or over the next week**, split across your usual categories, by training a small
+model on your own history. It's a real add-on, not a core part of the dashboard:
+SlopBoard runs fine without it, and you can switch it off in Settings. The
+installer already includes everything it needs, and from source it comes with
+`scikit-learn` in `requirements.txt`. The longer SlopBoard has been tracking, the
+sharper its guesses get.
 
 ## Running from source
 
@@ -100,6 +112,8 @@ anyway"); that's expected for an unsigned hobby project.
   folder so the tracker runs on boot. It's an ordinary shortcut you can see and
   remove; nothing is hidden in the registry. The tracker is a singleton, so the
   boot copy and a manual launch never produce two trackers.
+- **Slopcast predictions** — turns the Slopcast forecast page on or off (on by
+  default). Off means SlopBoard never trains or shows predictions.
 - **Task Manager names & icon** — the dashboard and tracker appear as `SlopBoard`
   and `SlopBoard tracker`, with the SlopBoard icon, instead of `python`. To turn
   this off, set `FRIENDLY_TASK_MANAGER_NAMES = False` at the top of `launcher.pyw`.
@@ -125,6 +139,7 @@ SlopBoard/
 ├── slopboard.py          # main entry / router (sets up the sidebar menu)
 ├── slopboard_app.py      # compiled to SlopBoard.exe by build.py (PyInstaller)
 ├── launcher.pyw          # starts tracker + dashboard, opens the app window
+├── slopcast.py           # optional Slopcast predictions (needs scikit-learn)
 ├── build.py              # builds the self-contained release (py build.py)
 ├── SlopBoard.iss         # Inno Setup script → SlopBoard-Setup.exe
 ├── requirements.txt
@@ -142,6 +157,7 @@ SlopBoard/
 ├── pages/
 │   ├── Overview.py       # today at a glance
 │   ├── DateRange.py      # a chosen week or month, day by day
+│   ├── Slopcast.py       # predicted coming day or week
 │   └── Settings.py
 └── data/                 # created at runtime, git-ignored (CSVs, logs, profile)
 ```
